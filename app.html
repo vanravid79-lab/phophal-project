@@ -417,6 +417,7 @@
         }
 
         @keyframes sachet-tear {
+
             0% {
                 transform: rotate(-12deg) scale(1);
             }
@@ -886,6 +887,7 @@
         }
 
         @keyframes problem-image-zoom {
+
             0%,
             100% {
                 transform: scale(1);
@@ -1105,7 +1107,7 @@
         .ad-outro {
             position: absolute;
             z-index: 6;
-            right: 54px;
+            right: 18px;
             bottom: max(48px, 7vh);
             left: 18px;
             margin: 0;
@@ -1114,29 +1116,6 @@
             font-weight: 700;
             line-height: 1.4;
             text-align: center;
-        }
-
-        .replay-ad {
-            position: absolute;
-            z-index: 7;
-            right: 14px;
-            bottom: max(12px, env(safe-area-inset-bottom));
-            display: grid;
-            width: 40px;
-            height: 40px;
-            place-items: center;
-            border: 1px solid rgba(23, 60, 112, .16);
-            border-radius: 50%;
-            background: rgba(255, 255, 255, .94);
-            color: var(--blue);
-            font-size: 20px;
-            cursor: pointer;
-            touch-action: manipulation;
-        }
-
-        .replay-ad:focus-visible {
-            outline: 3px solid var(--blue);
-            outline-offset: 3px;
         }
 
         .video-ad.is-playing .stomach-fill {
@@ -1668,8 +1647,12 @@
             </div>
 
             <h2>
+
+
                 ត្រៀមរៀបចំព្រឹត្តិការណ៍ "អង្គរសង្ក្រាន្ត" ដ៏ធំសម្បើមនៅខេត្តសៀមរាប
                 ដើម្បីអបអរសាទរបុណ្យចូលឆ្នាំថ្មី
+
+
             </h2>
 
             <div class="sknteam_image">
@@ -1763,10 +1746,6 @@
 
                             <p class="ad-outro">ផ្តល់ភាពធូរស្រាលយ៉ាងរហ័សក្នុងរាល់កញ្ចប់តូច។ រក្សា Phosphalugel
                                 ក្នុងកាបូបរបស់អ្នកជានិច្ច។</p>
-                            <button class="replay-ad" id="replayAd" type="button"
-                                aria-label="ចាក់ចលនាផ្សព្វផ្សាយ Phosphalugel ឡើងវិញ" title="ចាក់ឡើងវិញ">
-                                <span aria-hidden="true">&#8635;</span>
-                            </button>
                         </section>
                     </div>
                 </div>
@@ -1803,21 +1782,7 @@
 
             const ad = document.getElementById("videoAd");
             const slot = document.getElementById("videoAdSlot");
-            const replayButton = document.getElementById("replayAd");
             const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-            function restartAnimation() {
-                if (reducedMotion.matches) return;
-                ad.classList.remove("is-playing");
-                void ad.offsetWidth;
-                ad.classList.add("is-playing");
-            }
-
-            replayButton.disabled = reducedMotion.matches;
-            reducedMotion.addEventListener("change", () => {
-                replayButton.disabled = reducedMotion.matches;
-            });
-            replayButton.addEventListener("click", restartAnimation);
 
             if ("IntersectionObserver" in window) {
                 const visibilityObserver = new IntersectionObserver(([entry]) => {
@@ -1830,6 +1795,7 @@
                 ad.classList.remove("is-offscreen");
                 ad.classList.toggle("is-playing", !reducedMotion.matches);
             }
+
         })();
     </script>
 
